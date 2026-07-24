@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>입사 안내 · 수습기간 — 주식회사 오늘은</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --paper:#FAFAF8;
+  --ink:#17191F;
+  --ink-2:#484D57;
+  --ink-3:#82868F;
+  --line:#DEDED6;
+  --wash:#F1F1EB;
+  --seal:#C1301C;
+  --seal-ink:#9E2412;
+  --serif:'Noto Serif KR','Nanum Myeongjo',Batang,serif;
+  --sans:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  --mono:'IBM Plex Mono',SFMono-Regular,Consolas,monospace;
+  --col:46rem;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.85;
+  word-break:keep-all;overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+  padding:0 1.25rem;
+}
+.wrap{max-width:var(--col);margin:0 auto}
+::selection{background:var(--seal);color:var(--paper)}
+
+/* ── 문서 머리 ─────────────────────────── */
+.doc{padding-top:3.2rem;border-top:3px solid var(--ink)}
+.kicker{
+  display:flex;justify-content:space-between;gap:1rem;align-items:baseline;
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;color:var(--ink-2);
+}
+.kicker b{color:var(--ink);font-weight:600}
+.head-main{position:relative;padding:2.5rem 0 2.3rem}
+h1.title{
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(2.7rem,8vw,3.9rem);line-height:1.16;letter-spacing:-.015em;
+}
+.sub{margin-top:1rem;font-size:1.02rem;color:var(--ink-2)}
+.sub b{color:var(--ink);font-weight:700}
+.stamp{
+  position:absolute;right:0;top:2.7rem;transform:rotate(-7deg);
+  font-family:var(--serif);font-weight:700;color:var(--seal);
+  border:3px double var(--seal);padding:.32em .62em;
+  font-size:1.12rem;letter-spacing:.35em;text-indent:.35em;opacity:.92;
+}
+dl.meta{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.meta>div{padding:.9rem 1.1rem .95rem;border-left:1px solid var(--line)}
+.meta>div:first-child{border-left:0;padding-left:0}
+.meta dt{font-family:var(--mono);font-size:.64rem;letter-spacing:.2em;color:var(--ink-3);margin-bottom:.3rem}
+.meta dd{font-size:.92rem;font-weight:600}
+.meta dd.rd{color:var(--seal)}
+
+/* ── 섹션 공통 ─────────────────────────── */
+section{margin-top:4.6rem}
+.sec-head{
+  display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;
+  border-bottom:1px solid var(--ink);padding-bottom:.7rem;margin-bottom:1.9rem;
+}
+.no{font-family:var(--serif);font-weight:900;font-size:1.85rem;color:var(--seal);line-height:1}
+h2{font-family:var(--serif);font-weight:700;font-size:1.4rem;letter-spacing:-.01em}
+.sec-tag{margin-left:auto;font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;color:var(--ink-3)}
+h3.mid{font-family:var(--serif);font-weight:700;font-size:1.12rem;margin:2.6rem 0 1rem}
+
+/* ── 一 보상 트랙 ──────────────────────── */
+ol.rail{list-style:none;display:grid;grid-template-columns:1fr 1.15fr 1fr;position:relative;margin-top:2.2rem}
+.rail::before{content:"";position:absolute;left:.35rem;right:.45rem;top:.33rem;height:2px;background:var(--ink)}
+.rail::after{
+  content:"";position:absolute;right:-2px;top:.02rem;
+  border:.32rem solid transparent;border-left-color:var(--ink);
+}
+.rail li{position:relative;padding:1.15rem 1.2rem 0 0}
+.rail li::before{
+  content:"";position:absolute;top:0;left:0;width:.68rem;height:.68rem;
+  border-radius:50%;background:var(--paper);border:2px solid var(--ink);
+}
+.rail li.now::before{background:var(--seal);border-color:var(--seal)}
+.rail .k{font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;color:var(--ink-3);display:block}
+.rail .nm{font-family:var(--serif);font-weight:700;font-size:1.22rem;display:block;margin:.18rem 0 .12rem}
+.rail .d{font-size:.86rem;color:var(--ink-2);line-height:1.65;display:block}
+.rail .d b{color:var(--ink)}
+
+.kv{margin-top:2.1rem;border-top:1px solid var(--line)}
+.kv>div{
+  display:grid;grid-template-columns:8.5rem 1fr;gap:1rem;
+  padding:.85rem 0;border-bottom:1px solid var(--line);align-items:baseline;
+}
+.kv dt{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:var(--ink-2)}
+.kv dd{font-size:.95rem}
+.kv dd b{font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{font-size:.82rem;font-weight:600;border:1px solid var(--ink-2);padding:.16em .7em;border-radius:2px;line-height:1.7}
+.chip.g{border-color:var(--seal);color:var(--seal)}
+.chip.g em{
+  font-style:normal;font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;
+  margin-left:.55em;border-left:1px solid currentColor;padding-left:.6em;vertical-align:.06em;
+}
+
+.baseline{margin-top:2.3rem;background:var(--ink);color:var(--paper);padding:1.7rem 1.6rem 1.55rem;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.baseline .lb{font-family:var(--mono);font-size:.68rem;letter-spacing:.24em;color:rgba(250,250,248,.62)}
+.baseline .num{font-family:var(--serif);font-weight:900;font-size:clamp(2.1rem,6vw,3rem);line-height:1.2;margin:.35rem 0 .3rem}
+.baseline .num small{font-size:.42em;font-weight:700;margin-left:.12em}
+.baseline .cond{font-size:.9rem;color:rgba(250,250,248,.78);line-height:1.8}
+.baseline .cond b{color:var(--paper)}
+
+/* ── 二 역할 분담 ──────────────────────── */
+.ledger{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
+.ledger>div{padding:1.3rem 1.4rem 1.45rem}
+.ledger>div+div{border-left:1px solid var(--line)}
+.ledger h4{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;color:var(--ink-3);font-weight:500;margin-bottom:.8rem}
+.ledger ul{list-style:none}
+.ledger li{font-weight:600;font-size:.98rem;padding:.5rem 0;border-top:1px solid var(--line)}
+.ledger .you li{font-family:var(--serif);font-weight:700;font-size:1.12rem}
+.ledger .you li small{display:block;font-family:var(--sans);font-weight:500;font-size:.82rem;color:var(--ink-3);margin-top:.15rem}
+
+dl.why-list{margin-top:.2rem}
+.why-list>div{display:grid;grid-template-columns:4rem 1fr;gap:.9rem;padding:1rem 0;border-top:1px solid var(--line)}
+.why-list>div:first-child{border-top:0}
+.why-list dt{font-family:var(--serif);font-weight:900;font-size:1.02rem}
+.why-list dd{color:var(--ink-2);font-size:.97rem}
+.why-list dd b{color:var(--ink);font-weight:700}
+.concl{margin-top:1.5rem;border-left:3px solid var(--seal);background:var(--wash);padding:1.15rem 1.35rem 1.2rem;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.concl .t{display:block;font-family:var(--mono);font-size:.64rem;letter-spacing:.24em;color:var(--seal);margin-bottom:.45rem}
+.concl p{font-size:1rem;color:var(--ink-2)}
+.concl p b{color:var(--ink);font-weight:700}
+.concl p .srf{font-family:var(--serif);font-weight:700;color:var(--ink)}
+
+/* ── 三 데일리 기록 ────────────────────── */
+.flowline{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;font-weight:700;font-size:1.02rem}
+.flowline .arr{font-family:var(--mono);color:var(--seal);font-weight:600}
+.flowline .lim{
+  margin-left:auto;font-family:var(--mono);font-weight:500;font-size:.68rem;
+  letter-spacing:.12em;color:var(--ink-2);border:1px solid var(--line);padding:.28em .75em;
+}
+.note{margin-top:1.7rem;background:var(--wash);padding:1.3rem 1.45rem 1.35rem;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.note .nt{font-family:var(--mono);font-size:.64rem;letter-spacing:.22em;color:var(--ink-3);margin-bottom:.6rem}
+.note p{font-family:var(--serif);font-weight:600;font-size:1.05rem;line-height:1.95}
+.note-rules{margin-top:1.1rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;color:var(--ink-2)}
+
+/* ── 四 하루 일과 ──────────────────────── */
+ul.sched{list-style:none;margin-top:.3rem}
+.sched li{
+  display:grid;grid-template-areas:"t c d";grid-template-columns:8.4rem 1fr auto;
+  gap:.4rem 1.1rem;align-items:start;padding:.85rem 0;border-bottom:1px solid var(--line);
+}
+.sched .t{grid-area:t;font-family:var(--mono);font-size:.8rem;letter-spacing:.03em;color:var(--ink-2);padding-top:.15rem}
+.sched .c{grid-area:c;display:block}
+.sched .c b{display:block;font-weight:600;font-size:.96rem}
+.sched .c i{display:block;height:.5rem;background:var(--ink);width:var(--w);min-width:3px;margin-top:.5rem;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.sched li.hl .c i{background:var(--seal)}
+.sched li.lo .c i{background:var(--line)}
+.sched .dur{grid-area:d;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--ink-3);justify-self:end;padding-top:.2rem}
+
+/* ── 五 3개월 뒤 ───────────────────────── */
+ul.done{list-style:none}
+.done li{display:flex;gap:.9rem;align-items:baseline;padding:.8rem 0;border-bottom:1px solid var(--line);font-weight:600;font-size:.98rem}
+.done li::before{content:"✓";font-family:var(--mono);font-weight:700;color:var(--seal)}
+.payoff{margin-top:2.2rem;border-top:3px solid var(--ink);padding-top:1.3rem;display:flex;align-items:baseline;gap:1.3rem;flex-wrap:wrap}
+.payoff .lb{font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;color:var(--ink-2)}
+.payoff .num{font-family:var(--serif);font-weight:900;font-size:clamp(2rem,6vw,2.7rem);line-height:1.1}
+.payoff .num small{font-size:.45em;font-weight:700;margin-left:.1em}
+.fn{margin-top:1.4rem;font-size:.85rem;color:var(--ink-3);line-height:1.75}
+.fn b{color:var(--ink-2);font-weight:600}
+
+/* ── 꼬리 ─────────────────────────────── */
+footer{
+  margin-top:5rem;border-top:3px solid var(--ink);padding:1rem 0 3.2rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;color:var(--ink-2);
+}
+
+/* ── 스크롤 리빌 ──────────────────────── */
+html.js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+html.js .rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  html.js .rv{opacity:1;transform:none;transition:none}
+}
+
+/* ── 반응형 ───────────────────────────── */
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .stamp{position:static;display:inline-block;margin-top:1.5rem}
+  dl.meta{grid-template-columns:1fr 1fr}
+  .meta>div{padding:.8rem .95rem}
+  .meta>div:nth-child(odd){border-left:0;padding-left:0}
+  .meta>div:nth-child(n+3){border-top:1px solid var(--line)}
+  ol.rail{grid-template-columns:1fr}
+  .rail::before{left:.31rem;right:auto;top:.4rem;bottom:.5rem;width:2px;height:auto}
+  .rail::after{right:auto;left:.02rem;top:auto;bottom:-2px;border:.32rem solid transparent;border-top-color:var(--ink)}
+  .rail li{padding:0 0 1.6rem 1.7rem}
+  .rail li:last-child{padding-bottom:.4rem}
+  .rail li::before{top:.4rem}
+  .kv>div{grid-template-columns:1fr;gap:.3rem}
+  .ledger{grid-template-columns:1fr}
+  .ledger>div+div{border-left:0;border-top:1px solid var(--line)}
+  .why-list>div{grid-template-columns:3.2rem 1fr}
+  .flowline .lim{margin-left:0}
+  .sched li{grid-template-areas:"t d" "c c";grid-template-columns:1fr auto}
+}
+@media print{
+  body{padding:0}
+  html.js .rv{opacity:1;transform:none}
+  .baseline,.note,.concl,.ledger{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ 문서 머리 ═══════════ -->
+<header class="doc wrap">
+  <div class="kicker"><b>주식회사 오늘은 — 본사</b><span>사내 안내 문서 · HR</span></div>
+  <div class="head-main">
+    <h1 class="title">입사 안내</h1>
+    <p class="sub">수습기간 — <b>1주 트라이얼</b>부터 <b>정규직 전환</b>까지</p>
+    <div class="stamp" aria-label="문서 구분: 사내용">사내용</div>
+  </div>
+  <dl class="meta">
+    <div><dt>발신</dt><dd>주식회사 오늘은 본사</dd></div>
+    <div><dt>대상</dt><dd>신규 입사자</dd></div>
+    <div><dt>적용</dt><dd class="rd">수습 3개월</dd></div>
+    <div><dt>시행</dt><dd>2026. 07</dd></div>
+  </dl>
+</header>
+
+<main class="wrap">
+
+<!-- ═══════════ 一 계약과 보상 ═══════════ -->
+<section class="rv">
+  <div class="sec-head">
+    <span class="no">一</span>
+    <h2>계약과 보상</h2>
+    <span class="sec-tag">보상 트랙</span>
+  </div>
+
+  <ol class="rail" aria-label="계약 단계">
+    <li>
+      <span class="k">기간 1주</span>
+      <span class="nm">트라이얼</span>
+    </li>
+    <li class="now">
+      <span class="k">기간 3개월</span>
+      <span class="nm">수습 계약</span>
+      <span class="d">연봉 <b>3,000만</b> · 하한선</span>
+    </li>
+    <li>
+      <span class="k">3개월 후</span>
+      <span class="nm">정규직</span>
+      <span class="d">연봉 재측정 후 전환</span>
+    </li>
+  </ol>
+
+  <dl class="kv">
+    <div>
+      <dt>재측정 기준</dt>
+      <dd><b>업무 성과</b> + <b>AI 활용 능력</b></dd>
+    </div>
+    <div>
+      <dt>재측정 결과</dt>
+      <dd class="chips">
+        <span class="chip">인상 가능</span>
+        <span class="chip">유지 가능</span>
+        <span class="chip g">하락 없음<em>보장</em></span>
+      </dd>
+    </div>
+  </dl>
+
+  <div class="baseline">
+    <span class="lb">회사 기준선</span>
+    <p class="num">3,500 – 3,800<small>만</small></p>
+    <p class="cond">단, <b>AI 업무 전환 완료</b> 시 · 이후 연봉협상 <b>1년 주기</b></p>
+  </div>
+</section>
+
+<!-- ═══════════ 二 AI 학습 ═══════════ -->
+<section class="rv">
+  <div class="sec-head">
+    <span class="no">二</span>
+    <h2>AI — 회사가 주는 것, 본인이 채우는 것</h2>
+  </div>
+
+  <div class="ledger">
+    <div>
+      <h4>회사가 주는 것</h4>
+      <ul>
+        <li>실무용 AI 교육</li>
+        <li>AI 툴 계정 지급</li>
+      </ul>
+    </div>
+    <div class="you">
+      <h4>본인이 채우는 것</h4>
+      <ul>
+        <li>그 외 학습<small>기초 실무 너머는 각자의 몫</small></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="mid">왜 회사 밖에서도 해야 하나</h3>
+  <dl class="why-list">
+    <div>
+      <dt>하나.</dt>
+      <dd>회사는 수동적인 직원을 원하지 않음. 시키는 것만 하는 사람 말고, <b>스스로 찾는 사람</b>이 필요함.</dd>
+    </div>
+    <div>
+      <dt>둘.</dt>
+      <dd>기초적인 실무 활용법은 회사 안에서 가르침. 다만 <b>거기까지임</b>.</dd>
+    </div>
+    <div>
+      <dt>셋.</dt>
+      <dd>컴퓨터 쓰는 법을 돈 주면서 가르치는 회사는 없음. 영어도 마찬가지. 회사가 급여 주면서 영어를 가르치지 않음. <b>시험은 각자 밖에서 봄.</b> AI도 같음.</dd>
+    </div>
+  </dl>
+  <div class="concl">
+    <span class="t">결론</span>
+    <p>AI 활용은 AI 시대의 기본. 그리고 이건 회사 자산이 아니라 <span class="srf">본인 자산</span>임. <b>포트폴리오로 남고, 커리어로 남음.</b></p>
+  </div>
+</section>
+
+<!-- ═══════════ 三 데일리 기록 ═══════════ -->
+<section class="rv">
+  <div class="sec-head">
+    <span class="no">三</span>
+    <h2>데일리 기록</h2>
+    <span class="sec-tag">3개월 한정</span>
+  </div>
+
+  <p class="flowline">
+    <span>매일 AI 학습 기록</span>
+    <span class="arr">→</span>
+    <span>다음 날 오전 토의</span>
+    <span class="lim">3개월간만 · 이후 없음</span>
+  </p>
+
+  <div class="note">
+    <p class="nt">기록 예시</p>
+    <p>「어제 AI 바이브코딩 유튜브로 배움. 실습은 못 함. 내일 해볼 예정.」</p>
+    <p class="note-rules">보고서 아님 · 몇 줄이면 됨 · 못 한 날은 못 했다고</p>
+  </div>
+</section>
+
+<!-- ═══════════ 四 하루 일과 ═══════════ -->
+<section class="rv">
+  <div class="sec-head">
+    <span class="no">四</span>
+    <h2>하루 일과</h2>
+    <span class="sec-tag">수습 3개월 기준</span>
+  </div>
+
+  <ul class="sched">
+    <li class="hl" style="--w:83.3%">
+      <span class="t">09:00 – 11:30</span>
+      <span class="c"><b>AI 교육 및 토의 · 하루 업무 정리</b><i></i></span>
+      <span class="dur">2H 30M</span>
+    </li>
+    <li class="lo" style="--w:33.3%">
+      <span class="t">11:30 – 12:30</span>
+      <span class="c"><b>점심</b><i></i></span>
+      <span class="dur">1H</span>
+    </li>
+    <li style="--w:16.7%">
+      <span class="t">12:30 – 13:00</span>
+      <span class="c"><b>응대 · 아웃바운딩 준비</b><i></i></span>
+      <span class="dur">30M</span>
+    </li>
+    <li style="--w:66.7%">
+      <span class="t">13:00 – 15:00</span>
+      <span class="c"><b>아웃바운딩</b><i></i></span>
+      <span class="dur">2H</span>
+    </li>
+    <li style="--w:100%">
+      <span class="t">15:00 – 18:00</span>
+      <span class="c"><b>기획 · 마케팅 · 콘텐츠 제작</b><i></i></span>
+      <span class="dur">3H</span>
+    </li>
+  </ul>
+</section>
+
+<!-- ═══════════ 五 3개월 뒤 ═══════════ -->
+<section class="rv">
+  <div class="sec-head">
+    <span class="no">五</span>
+    <h2>3개월 뒤</h2>
+    <span class="sec-tag">AI 업무 전환 완료</span>
+  </div>
+
+  <ul class="done">
+    <li>AI 적응 완료 · 실무 100% 활용</li>
+    <li>클로드 코드, 코덱스 사용 가능</li>
+    <li>앱 개발 · 업무 자동화까지 수행</li>
+  </ul>
+
+  <div class="payoff">
+    <span class="lb">여기까지 왔다면</span>
+    <p class="num">3,500<small>만 이상</small></p>
+  </div>
+
+  <p class="fn">※ 참고 — 현 오늘은 직원 기준, 일하면서 약 2개월 소요 <b>(왕유림 팀장)</b></p>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <span>주식회사 오늘은 · 본사</span>
+  <span>입사 안내 — 수습기간</span>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target)}});
+  },{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
